@@ -1,1 +1,147 @@
-
+/* Homepage composition; authentication, quest and game use their existing styles. */
+:root {
+    --primary: #5734a1;
+    --primary-light: #876ac3;
+    --primary-dark: #432382;
+    --light: #f7f5fa;
+    --dark: #231b32;
+    --text: #40374e;
+    --text-light: #645972;
+    --gray: #ddd6e8;
+    --gray-light: #eee9f5;
+    --surface: #fff;
+    --terminal: #251749;
+    --terminal-text: #f4edff;
+    --terminal-soft: #d9c9f3;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+    --surface: #20283b;
+    --gray: #465069;
+    --gray-light: #2b3447;
+    --text-light: #c6cce0;
+    --primary: #c3adff;
+    --primary-dark: #e3d6ff;
+}
+.portfolio { font-family: system-ui, sans-serif; line-height: 1.55; }
+.portfolio :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 10010; transform: translateY(-150%); padding: .65rem 1rem; background: var(--surface); color: var(--dark); border-radius: .5rem; }
+.skip-link:focus { transform: none; }
+.portfolio .progress-container, .portfolio .progress-bar { height: 2px; box-shadow: none; }
+.portfolio .scroll-to-top { border: 0; font: 1.25rem system-ui; right: 1rem; bottom: 1rem; width: 44px; height: 44px; box-shadow: none; visibility: hidden; }
+.portfolio .scroll-to-top.visible { visibility: visible; }
+.site-header { position: relative; top: auto; padding: 0; background: var(--surface); box-shadow: none; backdrop-filter: none; text-align: left; }
+.site-bar, .portfolio .container, .portfolio .site-footer { max-width: 77rem; margin-inline: auto; padding-inline: clamp(1.125rem, 5vw, 4rem); }
+.site-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .125rem 1.25rem; padding-block: .5rem; }
+.wordmark { font: 700 1rem var(--mono); display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--dark); text-decoration: none; }
+.wordmark span { display: grid; place-items: center; height: 1.9rem; width: 1.9rem; border-radius: .45rem; color: white; background: var(--terminal); }
+.site-nav { display: flex; gap: 0 .75rem; flex-wrap: wrap; }
+.site-nav a, .site-footer a, .contact-alt { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 600; }
+.site-nav a { font-size: .875rem; text-decoration: none; }
+.site-nav a:hover, .site-footer a:hover, .contact-alt:hover { text-decoration: underline; text-underline-offset: .25em; color: var(--primary); }
+.portfolio .profile-header { position: static; transform: none; margin: 0; justify-content: flex-start; min-width: 0; max-width: 100%; }
+.portfolio .user-name, .portfolio #greeting { overflow-wrap: anywhere; }
+.portfolio .logout-btn { min-height: 44px; min-width: 44px; font-size: 1.15rem; }
+.portfolio .container { padding-block: 0 2rem; }
+.portfolio main section { margin: 0; padding: clamp(2.5rem, 5vw, 4.5rem) 0; background: transparent; border: 0; border-top: 1px solid var(--gray); border-radius: 0; box-shadow: none; overflow: visible; transition: none; scroll-margin-top: 1rem; }
+.portfolio main section:hover { transform: none; box-shadow: none; }
+.portfolio .animate-on-scroll { opacity: 1; transform: none; }
+.portfolio h2 { display: block; font-size: clamp(1.85rem, 3.8vw, 3.15rem); line-height: 1.13; letter-spacing: -.045em; margin: 0 0 1.35rem; }
+.portfolio h2::after { display: none; }
+.portfolio p { line-height: 1.55; }
+.portfolio .section-label { color: var(--primary); font: 600 .78rem/1.45 var(--mono); letter-spacing: .045em; margin: 0 0 .85rem; }
+.portfolio .section-label span { margin-inline: .15rem; }
+.portfolio main .hero { border-top: 0; padding-block: clamp(2.3rem, 6vw, 5.2rem); display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(2.35rem, 5.3vw, 4.4rem); font-weight: 790; line-height: .99; letter-spacing: -.065em; margin: 0 0 1.25rem; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.hero .hero-description { font-size: clamp(1rem, 2vw, 1.16rem); max-width: 43ch; margin: 0 0 .65rem; }
+.hero #greeting { font-weight: 700; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
+.portfolio .btn { width: auto; min-height: 46px; gap: .6rem; font: 650 .95rem/1.2 system-ui, sans-serif; margin: 0; padding: .65rem 1rem; border: 1px solid var(--primary); border-radius: .65rem; overflow: visible; }
+.portfolio .btn:not(.btn-outline) { background: var(--terminal); border-color: var(--terminal); color: white; }
+.portfolio .btn.btn-outline { background: transparent; color: var(--primary); }
+.portfolio .btn:hover { transform: none; box-shadow: none; text-decoration: underline; text-underline-offset: .24em; }
+.terminal-card { min-width: 0; display: flex; flex-direction: column; border-radius: 1rem; color: var(--terminal-text); background: var(--terminal); }
+.terminal-bar { display: flex; align-items: center; gap: .55rem; padding: .75rem 1rem; border-bottom: 1px solid #55466d; color: var(--terminal-soft); font: .78rem var(--mono); }
+.terminal-led { width: .55rem; aspect-ratio: 1; border-radius: 50%; background: #d1f6b3; }
+.terminal-panel { flex: 1; padding: 1rem; font-family: var(--mono); }
+.terminal-prompt, .terminal-card .console-input { color: #d1f6b3; font: inherit; overflow-wrap: anywhere; }
+.terminal-card .console-cursor { background: #d1f6b3; }
+.portfolio .terminal-title { color: var(--terminal-text); font-size: 1.6rem; font-weight: 700; margin: .3rem 0 0; }
+.portfolio .terminal-tags { color: var(--terminal-soft); margin: 0 0 .6rem; font-size: .85rem; }
+.terminal-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem 1rem; }
+.terminal-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; border: 1px solid var(--terminal-soft); border-radius: .55rem; padding: .4rem .7rem; font: 650 .875rem/1.2 system-ui, sans-serif; color: var(--terminal); background: var(--terminal-soft); cursor: pointer; }
+.terminal-btn:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .24em; outline-color: white; }
+.terminal-login, .terminal-secrets { background: transparent; color: var(--terminal-text); border-color: #8c79af; text-decoration: none; }
+.terminal-secrets { display: none; }
+.portfolio:has(#secrets.active) .terminal-secrets { display: inline-flex; }
+.portfolio .projects-container { grid-template-columns: minmax(0, 1fr); gap: .9rem; margin: 0; }
+.portfolio .project-card { background: var(--surface); border-radius: .9rem; transition: none; }
+.portfolio .project-card:hover, .portfolio .skill-card:hover { transform: none; box-shadow: none; }
+.portfolio .project-image { height: auto; min-height: 8.25rem; position: relative; font: 700 3rem var(--mono); }
+.project-image.project-paper { background: #e1d5f9; color: #3d247a; }
+.project-image.project-game { background: #d5efdc; color: #215b3c; }
+.project-image.project-bot { background: #fae5c8; color: #75412b; }
+.card-index { position: absolute; inset: .65rem auto auto .85rem; font-size: .72rem; }
+.project-game .card-art { display: grid; grid-template-columns: repeat(3, .9rem); grid-template-rows: repeat(3, .9rem); gap: .22rem; }
+.card-art b { background: currentColor; }
+.card-art b:nth-child(1) { grid-area: 1/2; }
+.card-art b:nth-child(2) { grid-area: 2/1; }
+.card-art b:nth-child(3) { grid-area: 2/2; }
+.card-art b:nth-child(4) { grid-area: 2/3; }
+.card-art b:nth-child(5) { grid-area: 3/2; }
+.portfolio .project-content { padding: 1rem; }
+.portfolio .project-content h3 { margin: 0 0 .35rem; }
+.portfolio .project-content p { font-size: 1rem; margin: 0 0 .85rem; }
+.portfolio .project-tags { gap: .35rem; margin: 0 0 .9rem; }
+.portfolio .project-tag { padding: .2rem .55rem; background: var(--gray-light); }
+.portfolio .project-links { align-items: flex-start; }
+.portfolio .skills-container, .portfolio .widgets-container { grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 0; }
+.portfolio .skill-card { background: var(--surface); border: 1px solid var(--gray); border-radius: .75rem; padding: 1rem; box-shadow: none; }
+.portfolio .skill-card p, .portfolio .widget p { font-size: 1rem; }
+.portfolio .widget, .portfolio .timeline-content { min-width: 0; background: var(--surface); }
+.portfolio .timeline-content { overflow-wrap: anywhere; }
+.portfolio .extras { display: grid; gap: .5rem; padding-block: 1rem 2rem; }
+.portfolio details { padding-inline: 1rem; border: 1px solid var(--gray); border-radius: .7rem; background: var(--surface); }
+.portfolio details[open] { padding-bottom: 1rem; }
+.portfolio summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--dark); font-weight: 650; }
+.portfolio .timeline-item { padding-right: 0; }
+.portfolio .timeline::after { z-index: 0; }
+.portfolio .timeline-item { z-index: 1; }
+.portfolio .ad-place { background: var(--surface); color: var(--text); border: 1px dashed var(--gray); box-shadow: none; margin: 0; }
+.portfolio .ad-place h3 { color: var(--dark); }
+.portfolio main .secret-section { padding-inline: 1rem; background: var(--surface); border: 1px solid var(--gray); border-radius: 1rem; color: var(--text); margin-top: 1rem; }
+.portfolio .secret-title { color: var(--dark); }
+.portfolio .achievement-badge, .portfolio .arg-step { background: var(--surface); }
+.portfolio main .contact-panel { background: var(--terminal); color: var(--terminal-text); padding: clamp(1.25rem, 5vw, 3.2rem); border: 0; border-radius: 1rem; }
+.portfolio .contact-panel :is(p, h2, .section-label, .contact-alt) { color: var(--terminal-text); }
+.contact-panel p:not(.section-label) { max-width: 51ch; margin-bottom: 0; }
+.portfolio .contact-panel .btn:not(.btn-outline) { background: var(--terminal-soft); border-color: var(--terminal-soft); color: var(--terminal); }
+.portfolio .contact-panel .btn-outline { color: var(--terminal-text); border-color: #a491c9; }
+.contact-panel .contact-alt { padding-inline: .55rem; text-decoration: none; }
+.contact-panel .contact-alt:hover { color: white; }
+.portfolio .site-footer { display: flex; flex-wrap: wrap; gap: 0 1.35rem; align-items: center; background: transparent; padding-block: .5rem 1.5rem; text-align: left; font-size: .875rem; }
+.portfolio .console-enhanced { max-width: calc(100vw - 2rem); max-height: min(440px, calc(100dvh - 2rem)); right: 1rem; bottom: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--gray); }
+.portfolio .console-enhanced .console-header { background: var(--terminal); color: var(--terminal-text); margin: 0; padding: .35rem .65rem .35rem 1rem; }
+.portfolio .console-close { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--terminal-text); }
+.portfolio .console-body { background: var(--surface); min-height: 0; padding: .85rem 1rem; overflow-wrap: anywhere; }
+.portfolio .console-input-area { padding: .5rem; }
+.portfolio .console-input-enhanced { min-width: 0; background: var(--surface); color: var(--text); font: 1rem var(--mono); }
+.portfolio .console-input-enhanced:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
+.portfolio.secret-mode .hero :is(h1, em) { color: #00ff00; }
+@media (min-width: 31rem) {
+    .portfolio .skills-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-nav { gap: 0 1.15rem; }
+}
+@media (min-width: 48rem) {
+    .portfolio main .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.25rem); }
+    .terminal-panel { min-height: 10rem; padding: 1.2rem; }
+    .portfolio :is(.projects-container, .skills-container, .widgets-container) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .portfolio .project-content { padding: 1.25rem; }
+    .portfolio .project-card:not(#secretProject) { display: flex; flex-direction: column; }
+    .portfolio .project-card:not(#secretProject) .project-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+    .portfolio .project-card:not(#secretProject) .project-links { margin-top: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio *, .portfolio *::before, .portfolio *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

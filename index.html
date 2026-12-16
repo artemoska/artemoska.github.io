@@ -11,8 +11,8 @@ gtag('config', 'G-TZY49R07HS');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Artemoska | Web Developer</title>
-<meta name="description" content="Artemoska - разработчик Telegram ботов, веб-приложений и игр. Создаю магию с помощью JavaScript.">
+<title>Artemoska — веб-разработка, боты и игры</title>
+<meta name="description" content="Портфолио Artemoska: Telegram- и VK-боты, веб-приложения и браузерные игры. Проекты, консоль и контакты.">
 <meta name="keywords" content="Artemoska, программист, разработчик, Telegram боты, JavaScript, портфолио">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1372,6 +1372,8 @@ body.secret-mode li {
     }
 }
 </style>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Telegram Widget -->
 <script async src="https://telegram.org/js/telegram-widget.js?22"
@@ -1383,19 +1385,15 @@ body.secret-mode li {
 </script>
 </head>
 
-<body>
+<body class="portfolio">
+    <a class="skip-link" href="#about">К содержанию</a>
     <!-- Индикатор прогресса прокрутки -->
     <div class="progress-container">
         <div class="progress-bar" id="progressBar"></div>
     </div>
 
     <!-- Кнопка "Наверх" -->
-    <div class="scroll-to-top" id="scrollToTop">
-        <i class="fas fa-arrow-up"></i>
-    </div>
-
-    <!-- Геометрический фон -->
-    <div class="geometric-bg"></div>
+    <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Наверх">↑</button>
 
     <!-- Окно авторизации -->
     <div class="auth-overlay" id="authOverlay"></div>
@@ -1420,7 +1418,7 @@ body.secret-mode li {
             <div class="console-title">
                 <i class="fas fa-terminal"></i> ARTEMOSKA TERMINAL v2.0
             </div>
-            <div class="console-close" onclick="toggleEnhancedConsole()">×</div>
+            <button class="console-close" type="button" onclick="toggleEnhancedConsole()" aria-label="Закрыть консоль">×</button>
         </div>
         <div class="console-body" id="enhancedConsoleBody">
             <div>> [SYSTEM] Загрузка расширенной консоли...</div>
@@ -1429,66 +1427,135 @@ body.secret-mode li {
         </div>
         <div class="console-input-area">
             <input type="text" class="console-input-enhanced" id="enhancedConsoleInput" 
-                   placeholder="Введите команду..." autocomplete="off">
-            <button class="btn" onclick="processEnhancedCommand()">↵</button>
+                   placeholder="Введите команду…" autocomplete="off" aria-label="Команда для консоли">
+            <button class="btn" type="button" onclick="processEnhancedCommand()" aria-label="Выполнить команду">↵</button>
         </div>
     </div>
 
-    <!-- Шапка -->
-    <header>
-        <div class="header-content">
-            <div class="brand-logo">ARTEMOSKA</div>
-            <h1 id="greeting">Привет, я Artemoska!</h1>
-            <p class="header-subtitle">Добро пожаловать в моё портфолио</p>
-            
-           <div class="nav-links">
-    <a href="register.html" class="nav-link register-link" style="color: var(--success); font-weight: 600;">
-        <i class="fas fa-user-plus"></i> Регистрация
-    </a>
-    <a href="#about" class="nav-link">Обо мне</a>
-    <a href="#skills" class="nav-link">Навыки</a>
-    <a href="#projects" class="nav-link">Проекты</a>
-    <a href="#plans" class="nav-link">Планы</a>
-    <a href="#secrets" class="nav-link">Секреты</a>
-    <a href="#contacts" class="nav-link">Контакты</a>
-</div>
-
-            <!-- Профиль пользователя -->
+    <header class="site-header" id="top">
+        <div class="site-bar">
+            <a class="wordmark" href="#top" aria-label="Artemoska — главная"><span aria-hidden="true">&gt;_</span> artemoska</a>
+            <nav class="site-nav" aria-label="Разделы сайта">
+                <a href="#projects">Проекты</a>
+                <a href="#skills">Навыки</a>
+                <a href="#contacts">Контакты</a>
+                <a href="register.html">Регистрация</a>
+            </nav>
             <div class="profile-header" id="profileHeader" style="display: none;">
-                <div class="user-avatar" id="userAvatar">👤</div>
+                <div class="user-avatar" id="userAvatar" aria-hidden="true">👤</div>
                 <div class="user-name" id="userName"></div>
-                <button class="logout-btn" onclick="logout()">
-                    <i class="fas fa-sign-out-alt"></i>
+                <button class="logout-btn" type="button" onclick="logout()" aria-label="Выйти из аккаунта">
+                    <span aria-hidden="true">↪</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Основное содержимое -->
-    <div class="container">
-        <!-- Секция "Обо мне" -->
-        <section id="about" class="animate-on-scroll">
-            <h2>Обо мне</h2>
-            <p>Привет! Я Artemoska — программист, админ RubetonChat и создатель проектов.</p>
-            <p>Делаю игры, Telegram и VK ботов, веб-приложения и просто магию на JavaScript.</p>
-            
-            <div class="social-links">
-                <a href="https://t.me/artemoska" class="social-link" target="_blank">
-                    <i class="fab fa-telegram telegram"></i> Telegram: @artemoska
-                </a>
-                <a href="https://t.me/tonxui" class="social-link" target="_blank">
-                    <i class="fab fa-telegram telegram"></i> Telegram: @tonxui
-                </a>
+    <main class="container">
+        <section id="about" class="hero">
+            <div class="hero-copy">
+                <p class="section-label">Портфолио <span aria-hidden="true">/</span> Artemoska</p>
+                <h1>Пишу код.<br><em>Создаю проекты.</em></h1>
+                <p class="hero-description" id="greeting">Привет, я Artemoska!</p>
+                <p class="hero-description">Делаю веб-приложения, браузерные игры и ботов для Telegram и VK. Администрирую RubetonChat.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+                    <a class="btn btn-outline" href="https://t.me/artemoska">Написать в Telegram <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-            
-            <!-- Кнопка входа -->
-            <div style="text-align: center; margin-top: 2rem;">
-                <button class="btn" onclick="showAuthWindow()" id="loginBtn">
-                    <i class="fas fa-sign-in-alt"></i> Войти в систему
-                </button>
-                <button class="btn btn-outline" onclick="toggleEnhancedConsole()">
-                    <i class="fas fa-terminal"></i> Открыть консоль
-                </button>
+            <div class="terminal-card" id="console">
+                <div class="terminal-bar"><span class="terminal-led" aria-hidden="true"></span><span>artemoska / terminal</span></div>
+                <div class="terminal-panel">
+                    <div class="terminal-prompt" aria-hidden="true">~ <span>$</span> whoami</div>
+                    <p class="terminal-title">Artemoska</p>
+                    <p class="terminal-tags">JavaScript · Node.js · Python</p>
+                    <div class="console-input" aria-hidden="true">&gt; <span class="console-cursor"></span></div>
+                </div>
+                <div class="terminal-actions">
+                    <button class="terminal-btn" type="button" aria-controls="enhancedConsole" aria-expanded="false" onclick="toggleEnhancedConsole()">Открыть консоль <span aria-hidden="true">↗</span></button>
+                    <button class="terminal-btn terminal-login" type="button" onclick="if (!window.AuthSystem) showAuthWindow()" id="loginBtn">Войти</button>
+                    <a class="terminal-btn terminal-secrets" href="#secrets">Секреты</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Проекты" -->
+        <section id="projects" class="animate-on-scroll">
+            <p class="section-label">01 / Портфолио</p>
+            <h2>Проекты</h2>
+            <div class="projects-container">
+                <article class="project-card">
+                    <div class="project-image project-paper" aria-hidden="true"><span class="card-index">01</span><span class="card-art">↗</span></div>
+                    <div class="project-content">
+                        <h3>RubetonChat</h3>
+                        <p>Telegram-сообщество с модерацией и развлекательными функциями.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Telegram</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">Bot API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="rubeton.html" class="btn btn-outline">
+                                О проекте <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image project-game" aria-hidden="true"><span class="card-index">02</span><span class="card-art"><b></b><b></b><b></b><b></b><b></b></span></div>
+                    <div class="project-content">
+                        <h3>Browser Game</h3>
+                        <p>Аркада в браузере: набирай очки, проходи уровни и сражайся с боссами.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">HTML5</span>
+                            <span class="project-tag">Game Dev</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="game/game.html" class="btn btn-outline">
+                                Играть <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-image project-bot" aria-hidden="true"><span class="card-index">03</span><span class="card-art">{ }</span></div>
+                    <div class="project-content">
+                        <h3>VK Bot</h3>
+                        <p>Бот для ВКонтакте с интеграцией внешних API и базой данных.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">VK API</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">MySQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="vkbot.html" class="btn btn-outline">
+                                Открыть страницу <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Секретный проект (только для авторизованных) -->
+                <div class="project-card" id="secretProject" style="display: none;">
+                    <div class="project-image">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Проект "МАГИЯ"</h3>
+                        <p>Секретный проект с использованием AI и блокчейн технологий.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Blockchain</span>
+                            <span class="project-tag">Secret</span>
+                        </div>
+                        <div class="project-links">
+                            <button class="btn btn-outline" onclick="unlockSecretProject()">
+                                <i class="fas fa-key"></i> Разблокировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1517,20 +1584,10 @@ body.secret-mode li {
             </div>
         </section>
 
-        <!-- Рекламный блок -->
-        <section class="animate-on-scroll">
-            <div class="ad-place">
-                <h3>Здесь могла быть ваша реклама!</h3>
-                <p>Это место идеально подходит для продвижения вашего продукта или услуги. Свяжитесь со мной для размещения рекламы.</p>
-                <a href="https://t.me/artemoska" class="btn" target="_blank">
-                    <i class="fas fa-ad"></i> Заказать рекламу
-                </a>
-            </div>
-        </section>
-
         <!-- Секция "Навыки" -->
         <section id="skills" class="animate-on-scroll">
-            <h2>Навыки</h2>
+            <p class="section-label">02 / Технологии</p>
+            <h2>Чем я занимаюсь</h2>
             <div class="skills-container">
                 <div class="skill-card">
                     <h3><i class="fab fa-js"></i> JavaScript</h3>
@@ -1577,95 +1634,9 @@ body.secret-mode li {
             </div>
         </section>
 
-        <!-- Секция "Проекты" -->
-        <section id="projects" class="animate-on-scroll">
-            <h2>Проекты</h2>
-            <div class="projects-container">
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fab fa-telegram"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>RubetonChat</h3>
-                        <p>Многофункциональный Telegram чат с модерацией и развлекательными функциями.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Telegram</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">Bot API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="rubeton.html" class="btn btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Подробнее
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Browser Game</h3>
-                        <p>Интерактивная браузерная игра с использованием Canvas и WebGL.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">Game Dev</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="game/game.html" class="btn btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Подробнее
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>VK Bot</h3>
-                        <p>Умный бот для ВКонтакте с интеграцией внешних API и базой данных.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">VK API</span>
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">MySQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="vkbot.html" class="btn btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Подробнее
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Секретный проект (только для авторизованных) -->
-                <div class="project-card" id="secretProject" style="display: none;">
-                    <div class="project-image">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Проект "МАГИЯ"</h3>
-                        <p>Секретный проект с использованием AI и блокчейн технологий.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">AI</span>
-                            <span class="project-tag">Blockchain</span>
-                            <span class="project-tag">Secret</span>
-                        </div>
-                        <div class="project-links">
-                            <button class="btn btn-outline" onclick="unlockSecretProject()">
-                                <i class="fas fa-key"></i> Разблокировать
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Секция "Запланированные проекты" -->
-        <section id="plans" class="animate-on-scroll">
-            <h2>Запланированные проекты</h2>
-            <p>Вот что я планирую реализовать в ближайшем будущем:</p>
+        <div class="extras">
+            <details id="plans">
+                <summary>Архив планов · 2023–2024</summary>
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
@@ -1696,11 +1667,9 @@ body.secret-mode li {
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Виджеты -->
-        <section class="animate-on-scroll">
-            <h2>Виджеты</h2>
+            </details>
+            <details>
+                <summary>Виджеты</summary>
             <div class="widgets-container">
                 <div class="widget">
                     <h3 class="widget-title"><i class="fas fa-code"></i> Последний код</h3>
@@ -1728,48 +1697,37 @@ body.secret-mode li {
                     </blockquote>
                 </div>
             </div>
-        </section>
+            </details>
+        </div>
 
-        <!-- Секция "Контакты" -->
-        <section id="contacts" class="animate-on-scroll">
-            <h2>Контакты</h2>
-            <p>Хотите сотрудничать или просто пообщаться? Я всегда открыт для новых идей и проектов!</p>
-            <div class="social-links">
-                <a href="https://t.me/artemoska" class="social-link" target="_blank">
-                    <i class="fab fa-telegram telegram"></i> Telegram
-                </a>
-                <a href="https://github.com/artemoska" class="social-link" target="_blank">
-                    <i class="fab fa-github github"></i> GitHub
-                </a>
-                <a href="mailto:your-email@example.com" class="social-link" target="_blank">
-                    <i class="fas fa-envelope email"></i> Email
+        <!-- Рекламный блок -->
+        <section class="animate-on-scroll">
+            <div class="ad-place">
+                <h3>Здесь могла быть ваша реклама!</h3>
+                <p>Это место идеально подходит для продвижения вашего продукта или услуги. Свяжитесь со мной для размещения рекламы.</p>
+                <a href="https://t.me/artemoska" class="btn" target="_blank">
+                    <i class="fas fa-ad"></i> Заказать рекламу
                 </a>
             </div>
         </section>
-    </div>
 
-    <!-- Футер -->
-    <footer>
-        <div class="footer-logo">ARTEMOSKA</div>
-        <p class="footer-text">"Превращаю идеи в цифровую реальность"</p>
-        <p class="copyright">© 2025 Artemoska. All rights reserved.</p>
-        <p><a href="privacy.html" style="color: var(--primary); text-decoration: none;">Политика конфиденциальности</a></p>
+        <section id="contacts" class="contact-panel">
+            <p class="section-label">03 / Контакты</p>
+            <h2>Обсудим проект?</h2>
+            <p>Напиши в Telegram, если хочешь поработать вместе или поделиться идеей.</p>
+            <div class="hero-actions">
+                <a class="btn" href="https://t.me/artemoska">@artemoska <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-outline" href="https://github.com/artemoska">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="contact-alt" href="https://t.me/tonxui">@tonxui <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© Artemoska</span>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="#top">К началу ↑</a>
     </footer>
-
-    <!-- Интерактивная консоль -->
-    <div class="console-effect" id="console">
-        <div class="console-header">
-            <span>Artemoska Console</span>
-            <span class="console-close" onclick="document.getElementById('console').style.display='none'">×</span>
-        </div>
-        <div class="console-content">
-            <div>> Инициализация магии кода...</div>
-            <div>> Загрузка заклинаний JavaScript...</div>
-            <div>> Подключение к Telegram API...</div>
-            <div>> Готов к волшебству!</div>
-            <div class="console-input">> _<span class="console-cursor"></span></div>
-        </div>
-    </div>
 
     <script>
         // ==================== ОБНОВЛЕННЫЙ КОД С ИНТЕГРАЦИЕЙ AUTH-FIX.JS ====================
@@ -1794,7 +1752,7 @@ body.secret-mode li {
                 updateUIForUser();
                 
                 // Инициализируем консоль
-                typeConsoleText();
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) typeConsoleText();
                 animateSkills();
                 setupConsole();
                 
@@ -2186,12 +2144,16 @@ body.secret-mode li {
 
         function toggleEnhancedConsole() {
             const console = document.getElementById('enhancedConsole');
+            const opener = document.querySelector('.terminal-btn[aria-controls=enhancedConsole]');
             const input = document.getElementById('enhancedConsoleInput');
             
             if (console.classList.contains('active')) {
                 console.classList.remove('active');
+                opener.setAttribute('aria-expanded', 'false');
+                opener.focus();
             } else {
                 console.classList.add('active');
+                opener.setAttribute('aria-expanded', 'true');
                 setTimeout(() => input.focus(), 100);
             }
         }
@@ -2360,11 +2322,13 @@ body.secret-mode li {
                     
                 case 'theme':
                     if (args[0] === 'dark') {
+                        document.documentElement.dataset.theme = 'dark';
                         document.documentElement.style.setProperty('--light', '#0f172a');
                         document.documentElement.style.setProperty('--text', '#e5e7eb');
                         document.documentElement.style.setProperty('--dark', '#f1f5f9');
                         return '<div style="color: var(--success);">🌙 Тёмная тема активирована</div>';
                     } else if (args[0] === 'light') {
+                        delete document.documentElement.dataset.theme;
                         document.documentElement.style.setProperty('--light', '#f9fafb');
                         document.documentElement.style.setProperty('--text', '#374151');
                         document.documentElement.style.setProperty('--dark', '#1f2937');
@@ -2420,6 +2384,10 @@ body.secret-mode li {
                     return `<div style="color: var(--danger);">❌ Неизвестная команда: "${command}"</div>`;
             }
         }
+
+        document.getElementById('enhancedConsole').addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') toggleEnhancedConsole();
+        });
 
         // Обработка Enter в расширенной консоли
         document.getElementById('enhancedConsoleInput').addEventListener('keypress', function(e) {
@@ -2519,7 +2487,7 @@ body.secret-mode li {
 
     <!-- Yandex.RTB R-A-18551594-2 -->
     <script>
-        window.yaContextCb.push(() => {
+        (window.yaContextCb = window.yaContextCb || []).push(() => {
             Ya.Context.AdvManager.render({
                 "blockId": "R-A-18551594-2",
                 "type": "floorAd",
